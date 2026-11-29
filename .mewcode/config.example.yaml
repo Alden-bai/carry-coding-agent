@@ -1,0 +1,34 @@
+# Example MCP configuration. Copy to .mewcode/config.yaml or
+# .mewcode/config.local.yaml and replace placeholders outside this file.
+
+mcp_servers:
+  - name: context7
+    transport: stdio
+    command: npx
+    args:
+      - "-y"
+      - "@upstash/context7-mcp"
+    enabled: true
+    required: false
+    startup_timeout_seconds: 30
+    request_timeout_seconds: 180
+
+  - name: remote-docs
+    transport: streamable_http
+    url: https://example.com/mcp
+    headers:
+      Authorization: "Bearer ${REMOTE_MCP_TOKEN}"
+    enabled: false
+    required: false
+    startup_timeout_seconds: 15
+    request_timeout_seconds: 60
+
+  - name: private-server
+    transport: stdio
+    command: python
+    args: ["-m", "private_mcp_server"]
+    enabled: false
+    required: false
+    env:
+      PRIVATE_SERVER_TOKEN: "${PRIVATE_SERVER_TOKEN}"
+      LOG_LEVEL: "warning"

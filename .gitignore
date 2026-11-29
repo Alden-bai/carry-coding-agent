@@ -1,0 +1,52 @@
+# Environment
+.env
+.venv/
+venv/
+env/
+__pypackages__/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.coverage.*
+
+# Claude
+.claude/
+
+# Logs
+*.log
+
+# Local credentials, tool settings and machine-specific state
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+.mewcode/*
+!.mewcode/*.example.yaml
+.llm-cli/*
+!.llm-cli/*.example.toml
+/bjx.txt
+
+# Generated caches and benchmark runs
+.mypy_cache/
+.ruff_cache/
+mtac_ifbench_results/
+swebench_lite_results/

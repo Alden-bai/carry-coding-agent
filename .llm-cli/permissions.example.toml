@@ -1,0 +1,38 @@
+version = 1
+
+[[rules]]
+id = "deny-env-files"
+effect = "deny"
+tools = ["read_file", "write_file", "edit_file"]
+paths = [
+  ".env",
+  "**/.env",
+  ".env.local",
+  ".env.production",
+  ".env.development",
+  ".env.test",
+  "**/.env.local",
+  "**/.env.production",
+  "**/.env.development",
+  "**/.env.test",
+  "*.key",
+  "**/*.key",
+  "*.pem",
+  "**/*.pem",
+]
+reason = "Environment files may contain credentials."
+
+[[rules]]
+id = "ask-migrations"
+effect = "ask"
+tools = ["bash"]
+commands = ["*alembic upgrade*", "*django-admin migrate*", "*prisma migrate*"]
+reason = "Database migrations require human confirmation."
+
+[[rules]]
+id = "allow-doc-updates"
+effect = "allow"
+tools = ["write_file", "edit_file"]
+paths = ["docs/**", "*.md"]
+modes = ["default", "accept_edits"]
+reason = "Documentation updates are allowed in this workspace."
